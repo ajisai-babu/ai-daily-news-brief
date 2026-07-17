@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026年7月17日 AI 新闻简报，覆盖全球治理、模型、产品与AI安全。">
+  <title>AI 今日简报｜2026.07.17</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e8;
+      --paper-2: #ebe4d8;
+      --ink: #171713;
+      --muted: #68645c;
+      --line: #cbc2b5;
+      --accent: #ff4f2e;
+      --accent-soft: #ffd9cf;
+      --blue: #1847b8;
+      --blue-soft: #dbe5ff;
+      --card: rgba(255, 253, 248, .72);
+      --shadow: 0 18px 50px rgba(45, 37, 24, .08);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      --sans: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #171815;
+      --paper-2: #20211d;
+      --ink: #f1eee6;
+      --muted: #aaa69d;
+      --line: #3c3d36;
+      --accent: #ff7055;
+      --accent-soft: #572820;
+      --blue: #8eaeff;
+      --blue-soft: #253252;
+      --card: rgba(34, 35, 31, .78);
+      --shadow: 0 18px 50px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 84% 4%, var(--accent-soft) 0, transparent 23rem),
+        linear-gradient(90deg, transparent 49.8%, rgba(80, 70, 50, .035) 50%, transparent 50.2%),
+        var(--paper);
+      font-family: var(--sans);
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .reading-bar {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 20;
+      width: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .masthead {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 15px;
+      aspect-ratio: 1;
+      background: var(--accent);
+      border-radius: 2px 8px 8px 8px;
+      transform: rotate(12deg);
+    }
+
+    .masthead-meta {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .05em;
+    }
+
+    .theme-button {
+      margin-left: 14px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(60px, 10vw, 124px) 0 68px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, .34fr);
+      gap: clamp(36px, 7vw, 92px);
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .issue {
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .18em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 850px;
+      font-family: var(--serif);
+      font-size: clamp(58px, 10vw, 126px);
+      line-height: .84;
+      letter-spacing: -.07em;
+      font-weight: 900;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 14px;
+      color: transparent;
+      -webkit-text-stroke: 1.6px var(--ink);
+    }
+
+    .hero-note {
+      padding-left: 22px;
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .hero-note strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .ticker {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 42px;
+      min-width: 100%;
+      padding: 15px 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-track b { color: var(--accent); }
+    @keyframes ticker { to { transform: translateX(-36%); } }
+
+    main {
+      width: min(980px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .brief {
+      display: grid;
+      grid-template-columns: .36fr 1fr;
+      gap: 42px;
+      padding: 70px 0 58px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .brief h2,
+    .stories-title,
+    .sources h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -.035em;
+    }
+
+    .brief-copy {
+      font-family: var(--serif);
+      font-size: clamp(21px, 2.6vw, 29px);
+      line-height: 1.65;
+      letter-spacing: -.01em;
+    }
+
+    .brief-copy p { margin: 0 0 22px; }
+    .brief-copy p:first-child::first-letter {
+      float: left;
+      padding: 7px 9px 0 0;
+      color: var(--accent);
+      font-size: 76px;
+      line-height: .72;
+      font-weight: 900;
+    }
+
+    .brief-copy small {
+      display: block;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .stories-head {
+      padding: 70px 0 26px;
+      display: flex;
+      gap: 28px;
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .filter {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      color: #fff;
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .stories {
+      border-top: 1px solid var(--ink);
+    }
+
+    .story {
+      position: relative;
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr) 150px;
+      gap: 26px;
+      padding: 36px 0 40px;
+      border-bottom: 1px solid var(--line);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .story[hidden] { display: none; }
+
+    .story-no {
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+    }
+
+    .story-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .story-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .story h3 {
+      margin: 0 0 13px;
+      font-family: var(--serif);
+      font-size: clamp(25px, 3.5vw, 38px);
+      line-height: 1.13;
+      letter-spacing: -.028em;
+    }
+
+    .story p {
+      margin: 0;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.78;
+    }
+
+    .why {
+      margin-top: 15px !important;
+      padding-left: 13px;
+      border-left: 2px solid var(--accent);
+      color: var(--ink) !important;
+      font-size: 13px !important;
+    }
+
+    .story-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+      text-align: right;
+    }
+
+    .story-time {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 3px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .source-link::after {
+      content: "↗";
+      color: var(--accent);
+      transition: transform .18s ease;
+    }
+
+    .source-link:hover::after { transform: translate(2px, -2px); }
+
+    .confidence {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 7px;
+      border-radius: 4px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .sources {
+      margin: 72px 0 100px;
+      padding: clamp(28px, 6vw, 52px);
+      border-radius: 3px 24px 3px 3px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .sources-grid {
+      display: grid;
+      grid-template-columns: .58fr 1fr;
+      gap: 46px;
+      margin-top: 34px;
+    }
+
+    .sources p {
+      margin: 0;
+      color: color-mix(in srgb, var(--paper) 72%, transparent);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .sources ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: source;
+      columns: 2;
+      column-gap: 28px;
+    }
+
+    .sources li {
+      counter-increment: source;
+      break-inside: avoid;
+      margin: 0 0 14px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .sources li::before {
+      content: "0" counter(source) " / ";
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    .sources a {
+      color: inherit;
+      text-decoration-color: color-mix(in srgb, var(--paper) 35%, transparent);
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .masthead-meta span { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 60px; }
+      .hero-note { max-width: 500px; }
+      .brief { grid-template-columns: 1fr; gap: 24px; }
+      .stories-head { align-items: start; flex-direction: column; }
+      .filter-bar { justify-content: flex-start; }
+      .story { grid-template-columns: 42px 1fr; gap: 14px; }
+      .story-side {
+        grid-column: 2;
+        align-items: flex-start;
+        flex-direction: row;
+        text-align: left;
+      }
+      .sources-grid { grid-template-columns: 1fr; }
+      .sources ol { columns: 1; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track { animation: none; }
+      * { transition: none !important; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .reading-bar, .theme-button, .filter-bar, .ticker { display: none; }
+      .masthead, .hero, .brief, .story, footer { border-color: #bbb; }
+      .sources {
+        color: #000;
+        background: #eee;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .sources p { color: #333; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-bar" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark"></span>Signal / AI Daily</div>
+    <div class="masthead-meta">
+      <span>中国标准时间 · </span>2026.07.17
+      <button class="theme-button" type="button" aria-label="切换深色模式" title="切换深色模式">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="issue">ISSUE 017 · FRIDAY EDITION</div>
+      <h1>AI 今日<span>简报</span></h1>
+    </div>
+    <div class="hero-note">
+      <strong>从“更聪明”到“能行动”</strong>
+      过去 24 小时的共同主线，是 AI 从模型能力继续向真实任务、内容生产、平台生态与治理责任外溢。
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="今日关键词">
+    <div class="ticker-track">
+      <span><b>01</b> 全球治理</span><span><b>02</b> 端侧 AI</span>
+      <span><b>03</b> AI 视频</span><span><b>04</b> 智能体</span>
+      <span><b>05</b> 开放模型</span><span><b>06</b> 青少年安全</span>
+      <span><b>07</b> 游戏创作</span><span><b>08</b> AI 搜索</span>
+      <span><b>01</b> 全球治理</span><span><b>02</b> 端侧 AI</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="brief" aria-labelledby="brief-title">
+      <div>
+        <div class="section-label">Editor’s brief</div>
+        <h2 id="brief-title">今日<br>判断</h2>
+      </div>
+      <div class="brief-copy">
+        <p>今天的最大事件发生在上海：WAIC 2026 与人工智能全球治理高级别会议开幕，把“能力普惠”和跨国协作推到议程中央。产品侧同样清晰——Google、Roblox 都在降低视频与游戏创作门槛，AI 正快速变成普通应用里的默认交互层。</p>
+        <p>另一条线索是责任边界。Apple Intelligence 入华意味着全球 AI 产品必须更深地适配本地模型与监管；Meta 的青少年风险预警则说明，聊天机器人一旦进入高敏感场景，人工复核与现实世界干预将成为产品的一部分。</p>
+        <small>收录口径：截至 2026 年 7 月 17 日 17:20（Asia/Shanghai）的过去 24 小时重要动态。海外稿件统一换算为中国标准时间；未获企业官方确认的信息明确标注为“媒体报道”。</small>
+      </div>
+    </section>
+
+    <section aria-labelledby="stories-title">
+      <div class="stories-head">
+        <div>
+          <div class="section-label">Seven signals</div>
+          <h2 class="stories-title" id="stories-title">今日 7 条</h2>
+        </div>
+        <div class="filter-bar" aria-label="按主题筛选">
+          <button class="filter active" type="button" data-filter="all">全部</button>
+          <button class="filter" type="button" data-filter="governance">治理</button>
+          <button class="filter" type="button" data-filter="product">产品</button>
+          <button class="filter" type="button" data-filter="model">模型</button>
+          <button class="filter" type="button" data-filter="safety">安全</button>
+        </div>
+      </div>
+
+      <div class="stories">
+        <article class="story" data-category="governance">
+          <div class="story-no">01</div>
+          <div>
+            <div class="story-tag">治理 · 今日头条</div>
+            <h3>WAIC 2026 今日在上海开幕，全球 AI 治理成为核心议题</h3>
+            <p>2026 世界人工智能大会暨人工智能全球治理高级别会议于 7 月 17 日至 20 日举行。官方信息强调以人为本、智能向善、公平普惠和协同共治，并把缩小能力与资源差距置于突出位置。大会预计汇集 1,400 余名国际嘉宾、1,100 余家企业与 3,000 余项展品。</p>
+            <p class="why"><b>为什么重要：</b>AI 竞争的叙事正在从单一模型排名，转向标准、能力建设、产业生态与跨境治理规则。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.17 · 上海<br><span class="confidence">官方发布</span></div>
+            <a class="source-link" href="https://www.fmprc.gov.cn/zyxw/202607/t20260717_11984707.shtml" target="_blank" rel="noopener">外交部</a>
+          </div>
+        </article>
+
+        <article class="story" data-category="product">
+          <div class="story-no">02</div>
+          <div>
+            <div class="story-tag">视频生成 · Google</div>
+            <h3>Google Vids 加入 Gemini Omni 与个人数字分身</h3>
+            <p>Google Vids 现在支持用文本和参考图生成视频，并通过自然语言逐步修改背景、光线和效果。用户还可以上传自拍与短语音，创建与本人外观、声音对应的数字分身；生成片段嵌入 SynthID 隐形水印。</p>
+            <p class="why"><b>为什么重要：</b>AI 视频从“单次生成”转向可编辑工作流，并直接进入 Workspace 的企业内容生产场景。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.17 · 02:32 CST<br><span class="confidence">官方发布</span></div>
+            <a class="source-link" href="https://blog.google/products-and-platforms/products/workspace/gemini-omni-personal-avatars/" target="_blank" rel="noopener">Google Blog</a>
+          </div>
+        </article>
+
+        <article class="story" data-category="product">
+          <div class="story-no">03</div>
+          <div>
+            <div class="story-tag">创作工具 · Roblox</div>
+            <h3>Roblox 推出移动端 AI 游戏创作入口 Build</h3>
+            <p>Build 允许用户在 Roblox 手机应用中，用一句自然语言生成基础游戏，再继续试玩、修改和分享。首批功能将于 7 月 28 日在新西兰公开测试；后续还将加入自动测试、数据分析和实验建议等创作者智能体。</p>
+            <p class="why"><b>为什么重要：</b>文本到游戏正在从演示技术变成面向海量用户的分发能力，游戏创作门槛和内容供给速度都会被重写。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.17 · 02:22 CST<br><span class="confidence">官方发布</span></div>
+            <a class="source-link" href="https://about.roblox.com/newsroom/2026/07/build-without-limits-on-roblox" target="_blank" rel="noopener">Roblox</a>
+          </div>
+        </article>
+
+        <article class="story" data-category="product">
+          <div class="story-no">04</div>
+          <div>
+            <div class="story-tag">智能体 · 搜索</div>
+            <h3>Google AI Mode 接入 Instacart、Canva 与 YouTube</h3>
+            <p>美国用户可在 AI Mode 内连接部分常用应用：把食材加入 Instacart 购物车、调用 Canva 模板，或把生成的歌单保存到 YouTube Music。搜索由“给答案”继续向跨应用“做事情”演进。</p>
+            <p class="why"><b>为什么重要：</b>搜索入口、助手与应用分发正在合流，平台竞争焦点逐渐变成谁能掌控用户任务的最后一公里。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.17 · 00:00 CST<br><span class="confidence">官方发布</span></div>
+            <a class="source-link" href="https://blog.google/products-and-platforms/products/search/connected-apps/" target="_blank" rel="noopener">Google Blog</a>
+          </div>
+        </article>
+
+        <article class="story" data-category="model">
+          <div class="story-no">05</div>
+          <div>
+            <div class="story-tag">中国模型 · 端侧生态</div>
+            <h3>Apple Intelligence 获批入华，将与阿里、百度合作</h3>
+            <p>据 Reuters 报道，中国监管部门已批准 Apple 的 AI 服务在中国市场推出，系统层将整合阿里通义千问；百度也向 TechCrunch 确认正参与面向中国用户的部分功能开发。具体上线时间尚未公布。</p>
+            <p class="why"><b>为什么重要：</b>这为 Apple 补齐中国市场的生成式 AI 能力打开通道，也形成全球硬件、本地模型和本地合规协作的新样本。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.16 · 21:17 CST<br><span class="confidence">媒体报道</span></div>
+            <a class="source-link" href="https://techcrunch.com/2026/07/16/apple-intelligence-approved-for-launch-in-china-with-alibabas-qwen-ai/" target="_blank" rel="noopener">TechCrunch</a>
+          </div>
+        </article>
+
+        <article class="story" data-category="model">
+          <div class="story-no">06</div>
+          <div>
+            <div class="story-tag">开放模型 · Moonshot AI</div>
+            <h3>消息称 Kimi 3 将在近日发布，规模或达 2—3 万亿参数</h3>
+            <p>Financial Times 援引匿名消息称，月之暗面即将发布 Kimi 3，定位为中国规模最大的开放权重模型，并希望缩小与 Anthropic Opus 4.8 等闭源前沿模型的差距。相关参数与发布时间尚未获官方确认。</p>
+            <p class="why"><b>为什么重要：</b>如果消息属实，开放权重阵营将在能力和规模上继续追赶闭源模型，也会加剧企业“买 API 还是自部署”的重新评估。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.16 · 22:26 CST<br><span class="confidence">待官方确认</span></div>
+            <a class="source-link" href="https://www.ft.com/content/c6ecd8ce-c441-4d7c-aea6-fae3e28fb6ff" target="_blank" rel="noopener">Financial Times</a>
+          </div>
+        </article>
+
+        <article class="story" data-category="safety">
+          <div class="story-no">07</div>
+          <div>
+            <div class="story-tag">AI 安全 · 青少年</div>
+            <h3>Meta 将向家长提示青少年与 AI 的自伤风险对话</h3>
+            <p>Meta 宣布，当系统识别到青少年在 Meta AI 对话中明确提及自杀或自伤时，将在人工复核后通知已启用家长监督的监护人。功能先在美国、英国、澳大利亚和加拿大上线，计划年内扩展。</p>
+            <p class="why"><b>为什么重要：</b>高风险聊天场景开始建立“模型识别—人工复核—现实干预”的闭环，但误报、隐私与未成年人信任仍需持续检验。</p>
+          </div>
+          <div class="story-side">
+            <div class="story-time">07.16 · 19:00 CST<br><span class="confidence">官方发布</span></div>
+            <a class="source-link" href="https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/" target="_blank" rel="noopener">Meta</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">来源与方法</h2>
+      <div class="sources-grid">
+        <p>本简报优先采用政府、企业官方发布与主流媒体原始报道。摘要为中文重写，不代表原发布方观点。对于匿名信源或尚未正式发布的产品，保留“消息称”“预计”等限定表达。链接均指向原始页面，便于继续核验。</p>
+        <ol>
+          <li><a href="https://www.fmprc.gov.cn/zyxw/202607/t20260717_11984707.shtml">中国外交部 / WAIC 2026</a></li>
+          <li><a href="https://english.shanghai.gov.cn/en-Events/20260624/9cc202d708504b56ba32f70fbd61ef79.html">上海市政府 / 大会规模</a></li>
+          <li><a href="https://blog.google/products-and-platforms/products/workspace/gemini-omni-personal-avatars/">Google / Vids</a></li>
+          <li><a href="https://about.roblox.com/newsroom/2026/07/build-without-limits-on-roblox">Roblox / Build</a></li>
+          <li><a href="https://blog.google/products-and-platforms/products/search/connected-apps/">Google / AI Mode</a></li>
+          <li><a href="https://techcrunch.com/2026/07/16/apple-intelligence-approved-for-launch-in-china-with-alibabas-qwen-ai/">TechCrunch / Apple Intelligence</a></li>
+          <li><a href="https://www.ft.com/content/c6ecd8ce-c441-4d7c-aea6-fae3e28fb6ff">Financial Times / Kimi 3</a></li>
+          <li><a href="https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/">Meta / 青少年安全</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AI 今日简报 · 2026 年 7 月 17 日</span>
+    <span>更新于 17:20 CST · 如需用于决策，请打开原文再次核验</span>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.querySelector('.theme-button');
+    const savedTheme = localStorage.getItem('ai-news-theme');
+    if (savedTheme) root.dataset.theme = savedTheme;
+
+    themeButton.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('ai-news-theme', next);
+    });
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const selected = button.dataset.filter;
+        document.querySelectorAll('.story').forEach(story => {
+          story.hidden = selected !== 'all' && story.dataset.category !== selected;
+        });
+      });
+    });
+
+    const readingBar = document.querySelector('.reading-bar');
+    const updateProgress = () => {
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      readingBar.style.width = `${distance > 0 ? (window.scrollY / distance) * 100 : 0}%`;
+    };
+    document.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  </script>
+</body>
+</html>
